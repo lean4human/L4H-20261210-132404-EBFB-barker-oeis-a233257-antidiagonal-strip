@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-132404-EBFB-barker-oeis-a233257-antidiagonal-strip",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the following $2\\times n$ arrays $u$ with entries in $\\{0,1,2,3,4,5\\}$, indexed by $0\\le r<2$ and $0\\le j<n$.\n\n- The top left entry is $u_{0,0}=0$.\n- For each $0\\le j<n-1$, the horizontal pairs $(u_{r,j},u_{r,j+1})$ for $r\\in\\{0,1\\}$ and the antidiagonal pair $(u_{0,j+1},u_{1,j})$ must have distinct entries whose sum is different from $5$.\n- Read the top row from left to right and then the bottom row from left to right. Every occurrence of $2$, $3$ or $4$ must have an earlier $1$, and every occurrence of $3$ must also have an earlier $2$. Some digits may be absent.\n\nEstablish Barker’s two conjectures and the empirical recurrence recorded in OEIS A233257. The ordinary generating function is\n$$\n\\sum_{n\\ge1}a(n)x^n=\\frac{x(3-38x+88x^2)}{(1-4x)(1-12x)}.\n$$\nFor every integer $n\\ge2$, the closed form is\n$$\na(n)=\\frac{2^{2n-3}(4\\cdot3^n+9)}{9}.\n$$\nFor every integer $n\\ge4$, the recurrence is\n$$\na(n)=16a(n-1)-48a(n-2).\n$$",
+          "title": "Barker’s formulas and the empirical recurrence for OEIS A233257",
+          "value": "The formulas turn a count of normalized six-color arrays with local exclusions into a rational series, an explicit count at each width, and a short recurrence."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下列条件的 $2\\times n$ 数组 $u$ 的个数。数组元素取自 $\\{0,1,2,3,4,5\\}$，行列下标为 $0\\le r<2$ 和 $0\\le j<n$。\n\n- 左上角元素为 $u_{0,0}=0$。\n- 对每个 $0\\le j<n-1$，水平方向的相邻元素对 $(u_{r,j},u_{r,j+1})$（$r\\in\\{0,1\\}$）和反对角方向的相邻元素对 $(u_{0,j+1},u_{1,j})$，各对中的两个元素均须不同，且和不等于 $5$。\n- 先从左到右读上行，再从左到右读下行。每次出现 $2$、$3$ 或 $4$，其前面都须出现过 $1$。每次出现 $3$，其前面还须出现过 $2$。某些数字可以不出现。\n\n证明 Barker 的两条猜想和 OEIS A233257 所列的经验递推。普通生成函数为\n$$\n\\sum_{n\\ge1}a(n)x^n=\\frac{x(3-38x+88x^2)}{(1-4x)(1-12x)}.\n$$\n对每个整数 $n\\ge2$，闭式为\n$$\na(n)=\\frac{2^{2n-3}(4\\cdot3^n+9)}{9}.\n$$\n对每个整数 $n\\ge4$，递推式为\n$$\na(n)=16a(n-1)-48a(n-2).\n$$",
+          "title": "OEIS A233257 的 Barker 公式猜想与经验递推",
+          "value": "这些公式把带局部禁配规则的规范化六色数组计数写成有理生成函数、逐宽度闭式以及简短的递推。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin",
+          "Colin Barker"
+        ],
+        "locator": "OEIS A233257, FORMULA, “Conjectures from Colin Barker, Oct 11 2018” (generating function and closed form), and the immediately preceding “Empirical” recurrence. The array and indexing are given in NAME and OFFSET.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin authored the OEIS entry, which lists the recurrence as empirical. Colin Barker proposed the generating function and closed form on 11 October 2018. TrureTuring proves all three identities for the literal array count in D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233257Strip.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "d19c3a48ed60d669c1833e80ad19730febbfac08",
+        "sha256": "550b68e08aae0cdc0231f4eb4027945c8527bc67040fb59ac220e857cac3c1c3"
+      },
+      "state": "preparing",
+      "target_digest": "fbfc20c4fd8624a884b6918eda200685516c36876fc4b01854725e175a2ecfb7"
+    }
+  }
 }
