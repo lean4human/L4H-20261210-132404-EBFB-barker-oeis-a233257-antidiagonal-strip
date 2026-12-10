@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At width zero the top-left witness is impossible. Width one has two cells and no bonds.",
+      "clause": "literal-array-count",
+      "conclusion": "Cardinality counts each legal array exactly once, with no additional symmetry quotient.",
+      "definitions": "Fin 2 × Fin n → Fin 6 enumerates precisely two rows, n columns and six digits.",
+      "dependencies": "Mathlib supplies finite function enumerations, classical filtering and finite-set cardinality.",
+      "hypotheses": "The finite universal set is filtered by hardinA233257Legal, containing the conditions in NAME.",
+      "nonvacuity": "Alternating zero and one in both rows gives a legal array at every positive width.",
+      "quantifiers": "Every positive integer width is represented by a natural number, in agreement with OFFSET.",
+      "scope_and_credit": "Hardin’s NAME at HTML line 131 gives the array count and OFFSET at line 184 gives the starting index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Width one has its unique zero column. Width zero has no witness and no legal array.",
+      "clause": "top-left",
+      "conclusion": "The existential with A (0, j) = 0 imposes exactly the stated top-left constraint.",
+      "definitions": "Row zero and column value zero uniquely identify the upper left cell.",
+      "dependencies": "Finite coordinate values identify the unique first column and row zero.",
+      "hypotheses": "The legal predicate requires that the digit of the top-left cell be zero.",
+      "nonvacuity": "Alternating zero-one rows start with zero at every positive width.",
+      "quantifiers": "For each positive width precisely one column has index value zero. The existential requires such a column.",
+      "scope_and_credit": "Hardin’s NAME explicitly requires the top left element to be zero, as does each translation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Width one has no successor columns. At the last column of any width the successor bound is false.",
+      "clause": "local-bonds",
+      "conclusion": "The equality and complementary exclusions apply to precisely the horizontal and antidiagonal bonds.",
+      "definitions": "Horizontal endpoints share a row. The antidiagonal endpoints are lower left and upper right, the same unordered pair.",
+      "dependencies": "The successor bound constructs Fin n at j+1. Fin.val ensures ordinary natural addition of the digits.",
+      "hypotheses": "Each pair has different digits whose ordinary natural sum differs from five, excluding complementary digits.",
+      "nonvacuity": "Alternating zero and one in each row gives distinct endpoints and sum one on every specified bond.",
+      "quantifiers": "The universal column and successor-bound quantifiers run over exactly the adjacent columns. The row quantifier covers both rows.",
+      "scope_and_credit": "NAME at HTML line 131 and archive Problem lines 25–27 specify these horizontal and antidiagonal conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A required predecessor cannot exist for the first cell. An absent antecedent digit creates no witness obligation.",
+      "clause": "row-major-precedence",
+      "conclusion": "Both existential witness conditions enforce the stated first-occurrence precedence at every relevant cell.",
+      "definitions": "The index r*n+j lists all top-row cells followed by all bottom-row cells, in column order within each row.",
+      "dependencies": "Finite coordinates and natural arithmetic implement strict position ordering. The recorded upstream normal definition is identical.",
+      "hypotheses": "Digits two, three and four each require an earlier one. Digit three also requires an earlier two.",
+      "nonvacuity": "Arrays using only zero and one satisfy both implications at every cell, even when one is absent.",
+      "quantifiers": "For every cell p each implication requires an earlier cell q whenever its antecedent digit occurs.",
+      "scope_and_credit": "NAME gives the order of one before two, three and four and of two before three. The fixed archive statement echo confirms optional occurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The top-left condition gives a zero constant coefficient. The source displays initial values 3, 10 and 104.",
+      "clause": "ordinary-generating-function",
+      "conclusion": "After multiplication by these two factors, the source fraction gives the first conjunct with X times 3−38X+88X².",
+      "definitions": "PowerSeries.mk uses the integer casts of the literal counts as coefficients and X as its formal indeterminate.",
+      "dependencies": "Mathlib formal power series supply integer coefficients, multiplication and subtraction.",
+      "hypotheses": "Both denominator factors 1−4X and 1−12X have constant coefficient one and are units over the integers.",
+      "nonvacuity": "The finite count is defined at every width, including zero, so every coefficient of the formal series exists.",
+      "quantifiers": "The source series ranges over all positive widths. Lean coefficients range over naturals including the forced zero constant term.",
+      "scope_and_credit": "Barker’s dated conjecture block at HTML lines 234–236 gives the fraction, corresponding to the first conjunct of the fixed upstream result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first width m=2 corresponds to k=0 and exponent one. Widths zero and one lie outside this clause.",
+      "clause": "closed-form",
+      "conclusion": "Nine times the count at k+2 equals 2^(2k+1) times (4·3^(k+2)+9), exactly the source expression.",
+      "definitions": "The powers 2^(2m−3) and 3^m become 2^(2k+1) and 3^(k+2) after the shift.",
+      "dependencies": "Natural multiplication and exponentiation express the cross-multiplied formula with no truncated division.",
+      "hypotheses": "The positive denominator nine permits clearing the division while preserving equality to the natural count.",
+      "nonvacuity": "There are actual finite counts for every width in the nonempty range, including a(2)=10 and a(3)=104 in the source.",
+      "quantifiers": "Every integer width m≥2 uniquely equals k+2 for a natural k, matching the universal quantifier.",
+      "scope_and_credit": "Barker’s closed form in HTML line 238 is the second conjunct of the recorded upstream result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first width m=4 uses the two counts at widths three and two. Smaller widths have no recurrence obligation.",
+      "clause": "recurrence",
+      "conclusion": "The equality uses coefficient sixteen on the previous count and negative forty-eight on the count two widths earlier.",
+      "definitions": "The preceding terms m−1 and m−2 correspond to k+3 and k+2, and all counts are cast to integers.",
+      "dependencies": "Mathlib integer casts, multiplication and subtraction preserve the signed recurrence.",
+      "hypotheses": "Subtraction occurs in the integers for all widths under the stated bound m≥4.",
+      "nonvacuity": "Legal arrays exist at every positive width and arbitrarily large permitted widths occur.",
+      "quantifiers": "Every integer width m≥4 uniquely equals k+4 for natural k, so the universal quantifier covers the source range.",
+      "scope_and_credit": "HTML line 232 labels the recurrence Empirical. It is the third conjunct of the recorded upstream result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty function at width zero fails legality. At width one an actual first column exists.",
+      "clause": "zero-width-convention",
+      "conclusion": "The filtered set at width zero is empty and its cardinality is zero, providing the correct constant term.",
+      "definitions": "Fin 0 has no element, so the existential choosing a column of value zero is false.",
+      "dependencies": "The empty finite index type, existential and finite-set filter implement the extension to zero.",
+      "hypotheses": "The legal predicate retains the top-left witness requirement even at width zero.",
+      "nonvacuity": "Positive widths allow alternating zero-one arrays, while the zero-width convention fixes its count as zero.",
+      "quantifiers": "The source starts at width one. The auxiliary count is also defined at the single natural width zero.",
+      "scope_and_credit": "OFFSET starts at one, and the frozen assumptions explicitly give the zero-width convention for the series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator product has constant coefficient one, and the zero-width count gives the series constant coefficient zero.",
+      "clause": "coefficient-ring-and-signs",
+      "conclusion": "The cleared series equation preserves the fractional equation and integer arithmetic preserves the negative recurrence term.",
+      "definitions": "The integer casts fix the coefficient ring of PowerSeries.mk and the ring of the recurrence equality.",
+      "dependencies": "Mathlib PowerSeries over integers and integer subtraction implement these exact arithmetic conventions.",
+      "hypotheses": "Each formal denominator factor has constant coefficient one. The recurrence subtraction is in the integers.",
+      "nonvacuity": "Every coefficient is a finite count, and the displayed denominator factors are invertible as formal power series.",
+      "quantifiers": "The generating function is an equality of formal series and the recurrence ranges over all shifted natural indices.",
+      "scope_and_credit": "The frozen assumptions give these conventions explicitly for the OEIS ordinary generating function and signed empirical recurrence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "89a847c86bdf9417ed4eebfb8742cd922b467e0cc8a190d2363bd2d25622748a",
+  "repository": "lean4human/L4H-20261210-132404-EBFB-barker-oeis-a233257-antidiagonal-strip",
+  "reviewer_operation": "site-review--GNfVQ228FEhy7ZaTjVoyJuYuLN9ExDOmrsW-5o3moY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS A233257 NAME, OFFSET, FORMULA and AUTHOR were independently compared with the frozen README and Target.lean. The literal domain, top-left entry, horizontal and antidiagonal bonds, row-major precedence, series, closed form and signed recurrence each have an anchored clause below. Starting indices, signs, coefficients, exponents and the precise adjacency relation agree in both languages and the frozen target. The count at width zero follows from the failed top-left witness and supplies the series constant term. All three source assertions occur in the conjunction. Related entries A233258 and A233259 specify separate widths. The OEIS records Barker’s two dated conjectures and an empirical recurrence, while the later formal solution has its own attribution.",
+  "source_digest": "550b68e08aae0cdc0231f4eb4027945c8527bc67040fb59ac220e857cac3c1c3",
+  "target_id": "proposition"
+}
