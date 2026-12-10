@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the following $2\\times n$ arrays $u$ with entries in $\\{0,1,2,3,4,5\\}$, indexed by $0\\le r<2$ and $0\\le j<n$.",
+      "id": "literal-array-count",
+      "lean_fragment": "noncomputable def hardinA233257Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin 2 × Fin n → Fin 6 => hardinA233257Legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The top left entry is $u_{0,0}=0$.",
+      "id": "top-left",
+      "lean_fragment": "  (∃ j : Fin n, j.val = 0 ∧ A (0, j) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For each $0\\le j<n-1$, the horizontal pairs $(u_{r,j},u_{r,j+1})$ for $r\\in\\{0,1\\}$ and the antidiagonal pair $(u_{0,j+1},u_{1,j})$ must have distinct entries whose sum is different from $5$.",
+      "id": "local-bonds",
+      "lean_fragment": "  (∀ (j : Fin n) (h : j.val + 1 < n),\n    (∀ r : Fin 2, A (r, j) ≠ A (r, ⟨j.val + 1, h⟩) ∧\n      (A (r, j)).val + (A (r, ⟨j.val + 1, h⟩)).val ≠ 5) ∧\n    (A (1, j) ≠ A (0, ⟨j.val + 1, h⟩) ∧\n      (A (1, j)).val + (A (0, ⟨j.val + 1, h⟩)).val ≠ 5)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Read the top row from left to right and then the bottom row from left to right. Every occurrence of $2$, $3$ or $4$ must have an earlier $1$, and every occurrence of $3$ must also have an earlier $2$. Some digits may be absent.",
+      "id": "row-major-precedence",
+      "lean_fragment": "def hardinA233257Normal {n : ℕ} (A : Fin 2 × Fin n → Fin 6) : Prop :=\n  ∀ p,\n    ((A p = 2 ∨ A p = 3 ∨ A p = 4) →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 1) ∧\n    (A p = 3 →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ordinary generating function is\n$$\n\\sum_{n\\ge1}a(n)x^n=\\frac{x(3-38x+88x^2)}{(1-4x)(1-12x)}.\n$$",
+      "id": "ordinary-generating-function",
+      "lean_fragment": "  ((1 - 4 * X) * (1 - 12 * X) * (PowerSeries.mk fun n => (hardinA233257Count n : ℤ)) =\n    X * (3 - 38 * X + 88 * X ^ 2)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge2$, the closed form is\n$$\na(n)=\\frac{2^{2n-3}(4\\cdot3^n+9)}{9}.\n$$",
+      "id": "closed-form",
+      "lean_fragment": "  (∀ n : ℕ, 9 * hardinA233257Count (n + 2) = 2 ^ (2 * n + 1) * (4 * 3 ^ (n + 2) + 9)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge4$, the recurrence is\n$$\na(n)=16a(n-1)-48a(n-2).\n$$",
+      "id": "recurrence",
+      "lean_fragment": "  (∀ n : ℕ, (hardinA233257Count (n + 4) : ℤ) =\n    16 * (hardinA233257Count (n + 3) : ℤ) - 48 * (hardinA233257Count (n + 2) : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts at $n=1$. Its extension to $n=0$ has $a(0)=0$ because the empty array has no top left entry.",
+      "id": "zero-width-convention",
+      "lean_fragment": "  (∃ j : Fin n, j.val = 0 ∧ A (0, j) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The generating function is interpreted in $\\mathbb{Z}[[x]]$, where both denominator factors are units. The recurrence uses integer subtraction.",
+      "id": "coefficient-ring-and-signs",
+      "lean_fragment": "  ((1 - 4 * X) * (1 - 12 * X) * (PowerSeries.mk fun n => (hardinA233257Count n : ℤ)) =\n    X * (3 - 38 * X + 88 * X ^ 2)) ∧\n  (∀ n : ℕ, 9 * hardinA233257Count (n + 2) = 2 ^ (2 * n + 1) * (4 * 3 ^ (n + 2) + 9)) ∧\n  (∀ n : ℕ, (hardinA233257Count (n + 4) : ℤ) =\n    16 * (hardinA233257Count (n + 3) : ℤ) - 48 * (hardinA233257Count (n + 2) : ℤ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d19c3a48ed60d669c1833e80ad19730febbfac08",
+  "reading": {
+    "en": {
+      "contribution": "This target collects the three exact identities in the OEIS A233257 FORMULA section for the literal normalized two-row array count. The recorded TrureTuring result proves their conjunction.",
+      "credit": "R. H. Hardin authored OEIS A233257 on 6 December 2013. Its recurrence is listed as empirical. Colin Barker contributed the two conjectures on 11 October 2018. The formal solution is TrureTuring HardinA233257Strip.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Counting normalized six-colour arrays with horizontal and antidiagonal exclusions connects local colour constraints to an ordinary generating series and explicit enumeration at every width.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the following $2\\times n$ arrays $u$ with entries in $\\{0,1,2,3,4,5\\}$, indexed by $0\\le r<2$ and $0\\le j<n$.\n\n- The top left entry is $u_{0,0}=0$.\n- For each $0\\le j<n-1$, the horizontal pairs $(u_{r,j},u_{r,j+1})$ for $r\\in\\{0,1\\}$ and the antidiagonal pair $(u_{0,j+1},u_{1,j})$ must have distinct entries whose sum is different from $5$.\n- Read the top row from left to right and then the bottom row from left to right. Every occurrence of $2$, $3$ or $4$ must have an earlier $1$, and every occurrence of $3$ must also have an earlier $2$. Some digits may be absent.\n\nEstablish Barker’s two conjectures and the empirical recurrence recorded in OEIS A233257. The ordinary generating function is\n$$\n\\sum_{n\\ge1}a(n)x^n=\\frac{x(3-38x+88x^2)}{(1-4x)(1-12x)}.\n$$\nFor every integer $n\\ge2$, the closed form is\n$$\na(n)=\\frac{2^{2n-3}(4\\cdot3^n+9)}{9}.\n$$\nFor every integer $n\\ge4$, the recurrence is\n$$\na(n)=16a(n-1)-48a(n-2).\n$$",
+      "title": "Barker’s formulas and the empirical recurrence for OEIS A233257"
+    },
+    "zh": {
+      "contribution": "题仓固定 OEIS A233257 的 FORMULA 栏中的三条公式，计数对象为原文规定的两行规范化数组。已有 TrureTuring 声明同时证明生成函数、闭式和经验递推。",
+      "credit": "R. H. Hardin 于 2013 年 12 月 6 日建立 OEIS A233257 条目，条目列出经验递推。Colin Barker 于 2018 年 10 月 11 日贡献生成函数与闭式猜想。完整形式化解答为 TrureTuring 固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 HardinA233257Strip.result。",
+      "motivation": "带有水平方向及反对角方向局部禁配规则的规范化六色数组计数，将局部元素约束与普通生成函数、各宽度的显式计数联系起来。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下列条件的 $2\\times n$ 数组 $u$ 的个数。数组元素取自 $\\{0,1,2,3,4,5\\}$，行列下标为 $0\\le r<2$ 和 $0\\le j<n$。\n\n- 左上角元素为 $u_{0,0}=0$。\n- 对每个 $0\\le j<n-1$，水平方向的相邻元素对 $(u_{r,j},u_{r,j+1})$（$r\\in\\{0,1\\}$）和反对角方向的相邻元素对 $(u_{0,j+1},u_{1,j})$，各对中的两个元素均须不同，且和不等于 $5$。\n- 先从左到右读上行，再从左到右读下行。每次出现 $2$、$3$ 或 $4$，其前面都须出现过 $1$。每次出现 $3$，其前面还须出现过 $2$。某些数字可以不出现。\n\n证明 Barker 的两条猜想和 OEIS A233257 所列的经验递推。普通生成函数为\n$$\n\\sum_{n\\ge1}a(n)x^n=\\frac{x(3-38x+88x^2)}{(1-4x)(1-12x)}.\n$$\n对每个整数 $n\\ge2$，闭式为\n$$\na(n)=\\frac{2^{2n-3}(4\\cdot3^n+9)}{9}.\n$$\n对每个整数 $n\\ge4$，递推式为\n$$\na(n)=16a(n-1)-48a(n-2).\n$$",
+      "title": "OEIS A233257 的 Barker 公式猜想与经验递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-132404-EBFB-barker-oeis-a233257-antidiagonal-strip",
+  "review_scope": {
+    "boundary_cases": "At width zero the top-left existential is false and the count is zero. Width one has no local bonds. The source closed form and recurrence start at widths two and four respectively.",
+    "correspondence": {
+      "conclusion": "The target jointly asserts the generating-series equation over integer power series, the closed form for every width at least two after multiplying by nine, and the recurrence for every width at least four in the integers.",
+      "correspondence": "Shifting indices by two and four gives every allowed closed-form and recurrence width respectively. Clearing the two unit factors gives an equivalent generating-series identity using the zero constant coefficient of the literal count.",
+      "definitions": "Fin 2 × Fin n → Fin 6 describes all arrays on six digits. Filtering implements the top-left constraint, the horizontal and upper-right/lower-left antidiagonal exclusions, and row-major precedence.",
+      "hypotheses": "The source count has positive integer width. Each positional condition applies exactly at an existing cell or bond. The zero-width auxiliary value follows from the required top-left witness. Formal denominators have constant coefficient one.",
+      "reviewer": "site-review--GNfVQ228FEhy7ZaTjVoyJuYuLN9ExDOmrsW-5o3moY",
+      "scope": "All three assertions in the conjecture block and empirical recurrence are present. The distinct three-row and four-row entries A233258 and A233259 have separate source coordinates. The OEIS attribution and later fixed solution have their respective source roles.",
+      "source_statement": "OEIS A233257 NAME and OFFSET at archived HTML lines 131 and 184 define the object. FORMULA lines 232, 234, 236 and 238 give all three assertions with their exact starting indices."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses finite sets, finite coordinate types, integer casts and formal power series. The proof imports the recorded TrureTuring HardinA233257Strip and identifies its literal count with the target count.",
+    "domains": "Finite types represent coordinates and digits. Natural-number cardinality and powers encode the closed form. Integer casts and PowerSeries over the integers encode the signed recurrence and generating function.",
+    "nonvacuity": "For every positive width, placing alternating zero and one in each row satisfies all local bonds and the precedence implications. The source lists initial counts 3, 10 and 104.",
+    "preparer": "site-publication-d19c3a48ed60d669c1833e80ad19730febbfac08",
+    "reviewer": "site-review--GNfVQ228FEhy7ZaTjVoyJuYuLN9ExDOmrsW-5o3moY",
+    "source_sha256": "550b68e08aae0cdc0231f4eb4027945c8527bc67040fb59ac220e857cac3c1c3",
+    "target_digest": "fbfc20c4fd8624a884b6918eda200685516c36876fc4b01854725e175a2ecfb7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin",
+      "Colin Barker"
+    ],
+    "locator": "OEIS A233257, FORMULA, “Conjectures from Colin Barker, Oct 11 2018” (generating function and closed form), and the immediately preceding “Empirical” recurrence. The array and indexing are given in NAME and OFFSET.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin authored the OEIS entry, which lists the recurrence as empirical. Colin Barker proposed the generating function and closed form on 11 October 2018. TrureTuring proves all three identities for the literal array count in D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233257Strip.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "d19c3a48ed60d669c1833e80ad19730febbfac08",
+    "sha256": "550b68e08aae0cdc0231f4eb4027945c8527bc67040fb59ac220e857cac3c1c3"
+  },
+  "source_digest": "550b68e08aae0cdc0231f4eb4027945c8527bc67040fb59ac220e857cac3c1c3",
+  "sources": {
+    "README.md": {
+      "sha256": "550b68e08aae0cdc0231f4eb4027945c8527bc67040fb59ac220e857cac3c1c3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef hardinA233257Normal {n : ℕ} (A : Fin 2 × Fin n → Fin 6) : Prop :=\n  ∀ p,\n    ((A p = 2 ∨ A p = 3 ∨ A p = 4) →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 1) ∧\n    (A p = 3 →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 2)\n\ndef hardinA233257Legal {n : ℕ} (A : Fin 2 × Fin n → Fin 6) : Prop :=\n  (∃ j : Fin n, j.val = 0 ∧ A (0, j) = 0) ∧\n  (∀ (j : Fin n) (h : j.val + 1 < n),\n    (∀ r : Fin 2, A (r, j) ≠ A (r, ⟨j.val + 1, h⟩) ∧\n      (A (r, j)).val + (A (r, ⟨j.val + 1, h⟩)).val ≠ 5) ∧\n    (A (1, j) ≠ A (0, ⟨j.val + 1, h⟩) ∧\n      (A (1, j)).val + (A (0, ⟨j.val + 1, h⟩)).val ≠ 5)) ∧\n  hardinA233257Normal A\n\nopen scoped Classical in\nnoncomputable def hardinA233257Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin 2 × Fin n → Fin 6 => hardinA233257Legal A)).card\n\nopen PowerSeries in\ndef wishpool_target_prop : Prop :=\n  ((1 - 4 * X) * (1 - 12 * X) * (PowerSeries.mk fun n => (hardinA233257Count n : ℤ)) =\n    X * (3 - 38 * X + 88 * X ^ 2)) ∧\n  (∀ n : ℕ, 9 * hardinA233257Count (n + 2) = 2 ^ (2 * n + 1) * (4 * 3 ^ (n + 2) + 9)) ∧\n  (∀ n : ℕ, (hardinA233257Count (n + 4) : ℤ) =\n    16 * (hardinA233257Count (n + 3) : ℤ) - 48 * (hardinA233257Count (n + 2) : ℤ))\n",
+    "state": "preparing",
+    "target_digest": "fbfc20c4fd8624a884b6918eda200685516c36876fc4b01854725e175a2ecfb7"
+  },
+  "target_id": "proposition"
+}

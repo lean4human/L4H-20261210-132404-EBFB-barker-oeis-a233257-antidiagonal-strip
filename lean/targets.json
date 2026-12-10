@@ -24,6 +24,30 @@
           "value": "这些公式把带局部禁配规则的规范化六色数组计数写成有理生成函数、逐宽度闭式以及简短的递推。"
         }
       },
+      "review": {
+        "boundary_cases": "At width zero the top-left existential is false and the count is zero. Width one has no local bonds. The source closed form and recurrence start at widths two and four respectively.",
+        "correspondence": {
+          "conclusion": "The target jointly asserts the generating-series equation over integer power series, the closed form for every width at least two after multiplying by nine, and the recurrence for every width at least four in the integers.",
+          "correspondence": "Shifting indices by two and four gives every allowed closed-form and recurrence width respectively. Clearing the two unit factors gives an equivalent generating-series identity using the zero constant coefficient of the literal count.",
+          "definitions": "Fin 2 × Fin n → Fin 6 describes all arrays on six digits. Filtering implements the top-left constraint, the horizontal and upper-right/lower-left antidiagonal exclusions, and row-major precedence.",
+          "hypotheses": "The source count has positive integer width. Each positional condition applies exactly at an existing cell or bond. The zero-width auxiliary value follows from the required top-left witness. Formal denominators have constant coefficient one.",
+          "reviewer": "site-review--GNfVQ228FEhy7ZaTjVoyJuYuLN9ExDOmrsW-5o3moY",
+          "scope": "All three assertions in the conjecture block and empirical recurrence are present. The distinct three-row and four-row entries A233258 and A233259 have separate source coordinates. The OEIS attribution and later fixed solution have their respective source roles.",
+          "source_statement": "OEIS A233257 NAME and OFFSET at archived HTML lines 131 and 184 define the object. FORMULA lines 232, 234, 236 and 238 give all three assertions with their exact starting indices."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses finite sets, finite coordinate types, integer casts and formal power series. The proof imports the recorded TrureTuring HardinA233257Strip and identifies its literal count with the target count.",
+        "domains": "Finite types represent coordinates and digits. Natural-number cardinality and powers encode the closed form. Integer casts and PowerSeries over the integers encode the signed recurrence and generating function.",
+        "evidence": {
+          "audit_sha256": "ffbfaef768f50a8e316a63394b682da73c02e9690223ff608677c11ec2085802",
+          "owner_pull_request": 1,
+          "proposal_sha256": "89a847c86bdf9417ed4eebfb8742cd922b467e0cc8a190d2363bd2d25622748a"
+        },
+        "nonvacuity": "For every positive width, placing alternating zero and one in each row satisfies all local bonds and the precedence implications. The source lists initial counts 3, 10 and 104.",
+        "preparer": "site-publication-d19c3a48ed60d669c1833e80ad19730febbfac08",
+        "reviewer": "site-review--GNfVQ228FEhy7ZaTjVoyJuYuLN9ExDOmrsW-5o3moY",
+        "source_sha256": "550b68e08aae0cdc0231f4eb4027945c8527bc67040fb59ac220e857cac3c1c3",
+        "target_digest": "fbfc20c4fd8624a884b6918eda200685516c36876fc4b01854725e175a2ecfb7"
+      },
       "source": {
         "authors": [
           "R. H. Hardin",
@@ -35,7 +59,7 @@
         "revision": "d19c3a48ed60d669c1833e80ad19730febbfac08",
         "sha256": "550b68e08aae0cdc0231f4eb4027945c8527bc67040fb59ac220e857cac3c1c3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fbfc20c4fd8624a884b6918eda200685516c36876fc4b01854725e175a2ecfb7"
     }
   }
