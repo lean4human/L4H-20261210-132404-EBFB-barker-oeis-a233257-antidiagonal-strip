@@ -9,9 +9,19 @@ private theorem hardinA233257Count_eq (n : ℕ) :
   classical
   unfold hardinA233257Count HardinA233257Strip.a
   apply congrArg Finset.card
-  ext A
-  simp only [Finset.mem_filter, Finset.mem_univ, true_and, hardinA233257Legal,
-    hardinA233257Normal, HardinA233257Strip.Legal, HardinA233175PairStrip.normal]
+  apply Finset.ext
+  intro A
+  have hnormal : hardinA233257Normal A ↔ HardinA233175PairStrip.normal A := by
+    unfold hardinA233257Normal HardinA233175PairStrip.normal
+    exact Iff.rfl
+  have hlegal : hardinA233257Legal A ↔ HardinA233257Strip.Legal A := by
+    unfold hardinA233257Legal HardinA233257Strip.Legal
+    exact and_congr Iff.rfl (and_congr Iff.rfl hnormal)
+  constructor
+  · intro h
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ A, hlegal.mp (Finset.mem_filter.mp h).2⟩
+  · intro h
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ A, hlegal.mpr (Finset.mem_filter.mp h).2⟩
 
 theorem wishpool_solution : wishpool_target_prop := by
   simpa only [wishpool_target_prop, hardinA233257Count_eq] using
